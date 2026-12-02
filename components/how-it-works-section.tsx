@@ -37,7 +37,7 @@ export function HowItWorksSection() {
   return (
     <section
       id="how-it-works"
-      className="py-20 sm:py-28 bg-muted/40 border-t border-border/50"
+      className="scroll-mt-24 py-20 sm:py-28 bg-background border-t border-border/50"
     >
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-20">
@@ -52,14 +52,19 @@ export function HowItWorksSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
+          <div
+            aria-hidden="true"
+            className="hidden md:block absolute top-14 left-[16%] right-[16%] h-px bg-gradient-to-r from-primary/20 via-primary/50 to-primary/20"
+          />
+
           {steps.map((step) => (
             <div
               key={step.number}
-              className="relative flex flex-col bg-background border border-border/80 rounded-2xl p-7 sm:p-8"
+              className="relative flex flex-col bg-background border border-border/80 hover:border-primary/40 rounded-2xl p-7 sm:p-8 transition-all duration-300 hover:shadow-md"
             >
               <div className="flex items-center justify-between pb-5 mb-6 border-b border-border/60">
-                <span className="text-3xl sm:text-4xl font-serif font-medium text-primary">
+                <span className="inline-flex items-center justify-center px-2.5 py-1 rounded-lg bg-primary/10 text-2xl sm:text-3xl font-serif font-medium text-primary">
                   {step.number}
                 </span>
                 <span className="text-xs uppercase tracking-widest text-muted-foreground font-medium">
@@ -77,7 +82,6 @@ export function HowItWorksSection() {
           ))}
         </div>
 
-        {/* Двухпоточный CTA */}
         <div className="mt-12 sm:mt-16 max-w-2xl mx-auto text-center">
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-4">
             <Button

@@ -60,7 +60,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="py-20 sm:py-28 bg-muted/40 border-t border-border/50"
+      className="scroll-mt-24 py-20 sm:py-28 bg-muted/40 border-t border-border/50"
     >
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16">

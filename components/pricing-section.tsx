@@ -5,11 +5,19 @@ import { Button } from "@/components/ui/button"
 import { Calendar, Send, Sparkles, User, Users, Layers } from "lucide-react"
 import Link from "next/link"
 
+const METRIKA_ID = 114829390
+
 const FITBASE_GROUP_URL =
   "https://pilatescode.fitbase.io/schedule-fitbase-widget?club=1"
 
 const buildTelegramUrl = (message: string) =>
   `https://t.me/pilatescode_spb?text=${encodeURIComponent(message)}`
+
+function trackGoal(goalName: string) {
+  if (typeof window !== "undefined" && typeof window.ym === "function") {
+    window.ym(METRIKA_ID, "reachGoal", goalName)
+  }
+}
 
 type SpecialistTier = "trainer" | "master" | "expert"
 
@@ -142,10 +150,9 @@ export function PricingSection() {
   return (
     <section
       id="programs"
-      className="py-20 sm:py-28 bg-muted/40 border-t border-border/50"
+      className="scroll-mt-24 py-20 sm:py-28 bg-muted/40 border-t border-border/50"
     >
       <div className="container mx-auto px-4">
-        {/* Заголовок секции */}
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16">
           <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-primary font-medium mb-3">
             Форматы и стоимость
@@ -158,13 +165,13 @@ export function PricingSection() {
           </p>
         </div>
 
-        {/* Стартовый пакет — главный акцент с выбором категории */}
+        {/* Стартовый пакет */}
         <div className="max-w-6xl mx-auto mb-10 sm:mb-12">
-          <div className="relative rounded-2xl bg-background border border-primary/35 p-7 sm:p-10 shadow-sm">
+          <div className="relative rounded-2xl bg-background border-2 border-primary/35 p-7 sm:p-10 shadow-sm">
             <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
               <div className="max-w-2xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs uppercase tracking-wider font-medium mb-4">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary/45 text-foreground text-xs uppercase tracking-wider font-medium mb-4">
+                  <Sparkles className="w-3.5 h-3.5 text-primary" />
                   Рекомендуем для старта
                 </div>
                 <h3 className="text-2xl sm:text-3xl font-serif font-medium text-foreground mb-3">
@@ -174,7 +181,6 @@ export function PricingSection() {
                   3 персональные тренировки на большом оборудовании: диагностика осанки и подвижности, постановка дыхания и безопасный вход в систему.
                 </p>
 
-                {/* Переключатель категорий стартового пакета */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                   {TIER_KEYS.map((tier) => {
                     const item = START_PACK_TIERS[tier]
@@ -233,6 +239,7 @@ export function PricingSection() {
                     )}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackGoal("pricing_start_pack_click")}
                     className="inline-flex items-center justify-center gap-2"
                   >
                     <Send className="w-4 h-4" />
@@ -244,10 +251,10 @@ export function PricingSection() {
           </div>
         </div>
 
-        {/* 3 основные карточки форматов */}
+        {/* 3 карточки форматов */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 max-w-6xl mx-auto">
-          {/* Карточка 1: Персональные */}
-          <div className="flex flex-col bg-background border border-border/80 rounded-2xl p-7 sm:p-8">
+          {/* Персональные */}
+          <div className="flex flex-col bg-background border border-border/80 hover:border-primary/35 transition-colors rounded-2xl p-7 sm:p-8">
             <div className="flex items-center justify-between mb-5">
               <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <User className="w-5 h-5" />
@@ -264,7 +271,6 @@ export function PricingSection() {
               Индивидуальная программа на реформере и большом оборудовании под ваши задачи, осанку и восстановление.
             </p>
 
-            {/* Переключатель категории специалиста */}
             <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-muted/60 mb-2">
               {TIER_KEYS.map((tier) => (
                 <button
@@ -285,7 +291,6 @@ export function PricingSection() {
               {activePersonal.specialists}
             </p>
 
-            {/* Прайс-строки */}
             <div className="space-y-4 py-5 border-y border-border/60 mb-6 flex-grow">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-sm text-foreground/80 font-light">
@@ -333,6 +338,7 @@ export function PricingSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal("pricing_personal_telegram_click")}
                 className="inline-flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4" />
@@ -344,8 +350,8 @@ export function PricingSection() {
             </p>
           </div>
 
-          {/* Карточка 2: Сплит-тренировки */}
-          <div className="flex flex-col bg-background border border-border/80 rounded-2xl p-7 sm:p-8">
+          {/* Сплит-тренировки */}
+          <div className="flex flex-col bg-background border border-border/80 hover:border-primary/35 transition-colors rounded-2xl p-7 sm:p-8">
             <div className="flex items-center justify-between mb-5">
               <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Users className="w-5 h-5" />
@@ -362,7 +368,6 @@ export function PricingSection() {
               Занятия в паре с партнёром или подругой. Персональное внимание тренера в более выгодном формате.
             </p>
 
-            {/* Переключатель категории специалиста */}
             <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-muted/60 mb-2">
               {TIER_KEYS.map((tier) => (
                 <button
@@ -383,7 +388,6 @@ export function PricingSection() {
               {activeSplit.specialists}
             </p>
 
-            {/* Прайс-строки */}
             <div className="space-y-4 py-5 border-y border-border/60 mb-6 flex-grow">
               <div className="flex items-baseline justify-between gap-2">
                 <div>
@@ -437,6 +441,7 @@ export function PricingSection() {
                 )}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal("pricing_split_telegram_click")}
                 className="inline-flex items-center justify-center gap-2"
               >
                 <Send className="w-4 h-4 text-primary" />
@@ -448,14 +453,14 @@ export function PricingSection() {
             </p>
           </div>
 
-          {/* Карточка 3: Мини-группы (Fitbase) */}
-          <div className="flex flex-col bg-background border border-border/80 rounded-2xl p-7 sm:p-8">
+          {/* Мини-группы */}
+          <div className="flex flex-col bg-background border border-border/80 hover:border-primary/35 transition-colors rounded-2xl p-7 sm:p-8">
             <div className="flex items-center justify-between mb-5">
               <div className="w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center">
                 <Layers className="w-5 h-5" />
               </div>
               <span className="text-xs uppercase tracking-wider text-muted-foreground font-medium">
-                От 3 человек
+                До 7 человек
               </span>
             </div>
 
@@ -463,10 +468,9 @@ export function PricingSection() {
               Мини-группы
             </h3>
             <p className="text-sm sm:text-base text-muted-foreground font-light leading-relaxed mb-5">
-              Камерные тренировки на реформерах и матах. Энергия группы при сохранении контроля техники каждого участника.
+              Камерные тренировки в группе до 7 человек на реформерах и матах с контролем техники каждого участника.
             </p>
 
-            {/* Плашка формата для выравнивания с переключателями */}
             <div className="py-2.5 px-3 rounded-lg bg-muted/60 text-center text-xs sm:text-sm text-foreground/80 font-light mb-2">
               Онлайн-запись открыта 24/7
             </div>
@@ -474,7 +478,6 @@ export function PricingSection() {
               Расписание в Fitbase
             </p>
 
-            {/* Прайс-строки */}
             <div className="space-y-4 py-5 border-y border-border/60 mb-6 flex-grow">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-sm text-foreground/80 font-light">
@@ -521,6 +524,7 @@ export function PricingSection() {
                 href={FITBASE_GROUP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackGoal("pricing_minigroup_click")}
                 className="inline-flex items-center justify-center gap-2"
               >
                 <Calendar className="w-4 h-4 text-primary" />

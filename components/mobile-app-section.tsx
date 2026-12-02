@@ -41,7 +41,7 @@ export function MobileAppSection() {
   return (
     <section
       id="app"
-      className="py-20 sm:py-28 bg-background border-t border-border/50"
+      className="scroll-mt-24 py-20 sm:py-28 bg-background border-t border-border/50"
     >
       <div className="container mx-auto px-4">
         <div className="max-w-6xl mx-auto rounded-3xl bg-muted/40 border border-border/80 p-7 sm:p-10 lg:p-14">
@@ -150,7 +150,7 @@ export function MobileAppSection() {
               {features.map((item) => (
                 <div
                   key={item.title}
-                  className="rounded-2xl bg-background border border-border/80 p-5 sm:p-6 shadow-sm"
+                  className="rounded-2xl bg-background border border-border/80 hover:border-primary/35 transition-colors p-5 sm:p-6 shadow-sm"
                 >
                   <div className="flex items-start gap-4">
                     <div className="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center flex-shrink-0 mt-0.5">

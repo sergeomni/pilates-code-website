@@ -11,9 +11,12 @@ const TELEGRAM_CONCIERGE_URL = `https://t.me/pilatescode_spb?text=${encodeURICom
 
 export function MainOfferSection() {
   return (
-    <section className="py-20 sm:py-28 bg-background border-t border-border/50">
+    <section
+      id="concierge"
+      className="scroll-mt-24 py-20 sm:py-28 bg-muted/40 border-t border-border/50"
+    >
       <div className="container mx-auto px-4">
-        <div className="max-w-5xl mx-auto rounded-3xl bg-muted/40 border border-border/80 px-6 py-12 sm:px-12 sm:py-16 text-center">
+        <div className="max-w-5xl mx-auto rounded-3xl bg-secondary/25 border border-secondary/70 px-6 py-12 sm:px-12 sm:py-16 text-center shadow-xs">
           <p className="text-xs sm:text-sm uppercase tracking-[0.2em] text-primary font-medium mb-3">
             Персональный подбор
           </p>

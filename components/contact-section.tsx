@@ -16,7 +16,7 @@ export function ContactSection() {
   return (
     <section
       id="contacts"
-      className="py-20 sm:py-28 bg-background border-t border-border/50"
+      className="scroll-mt-24 py-20 sm:py-28 bg-background border-t border-border/50"
     >
       <div className="container mx-auto px-4">
         <div className="max-w-3xl mx-auto text-center mb-14 sm:mb-16">
@@ -33,7 +33,6 @@ export function ContactSection() {
 
         <div className="max-w-6xl mx-auto rounded-2xl border border-border/80 bg-background overflow-hidden shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12">
-            {/* Левая колонка: контактные данные и действия */}
             <div className="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between bg-muted/20">
               <div>
                 <h3 className="text-2xl sm:text-3xl font-serif font-medium text-foreground mb-2">
@@ -156,7 +155,6 @@ export function ContactSection() {
               </div>
             </div>
 
-            {/* Правая колонка: карта */}
             <div className="lg:col-span-7 bg-muted min-h-[380px] lg:min-h-[540px] w-full">
               <iframe
                 src="https://yandex.ru/map-widget/v1/?z=15&ol=biz&oid=151849222797"

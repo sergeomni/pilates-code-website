@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { Suspense } from "react"
 import "@fontsource/jost/300.css"
 import "@fontsource/jost/400.css"
 import "@fontsource/jost/500.css"
@@ -7,6 +8,7 @@ import "@fontsource/manrope/600.css"
 import "./globals.css"
 import { Header } from "@/components/Header"
 import { Footer } from "@/components/Footer"
+import { YandexMetrika } from "@/components/yandex-metrika"
 
 export const metadata: Metadata = {
   title: "PILATES CODE",
@@ -30,6 +32,9 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <Suspense fallback={null}>
+          <YandexMetrika />
+        </Suspense>
         <Header />
         <main>{children}</main>
         <Footer />

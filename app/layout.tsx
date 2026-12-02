@@ -1,22 +1,12 @@
 import type { Metadata } from "next"
-import { Jost, Manrope } from "next/font/google"
+import "@fontsource/jost/300.css"
+import "@fontsource/jost/400.css"
+import "@fontsource/jost/500.css"
+import "@fontsource/manrope/500.css"
+import "@fontsource/manrope/600.css"
 import "./globals.css"
 import { Header } from "@/components/Header"
 import { Footer } from "@/components/Footer"
-
-const jost = Jost({
-  subsets: ["cyrillic", "latin"],
-  weight: ["300", "400", "500"],
-  display: "swap",
-  variable: "--font-sans",
-})
-
-const manrope = Manrope({
-  subsets: ["cyrillic", "latin"],
-  weight: ["500", "600"],
-  display: "swap",
-  variable: "--font-serif",
-})
 
 export const metadata: Metadata = {
   title: "PILATES CODE",
@@ -29,7 +19,16 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ru" className={`${jost.variable} ${manrope.variable}`} suppressHydrationWarning>
+    <html
+      lang="ru"
+      style={
+        {
+          "--font-sans": '"Jost", system-ui, sans-serif',
+          "--font-serif": '"Manrope", system-ui, sans-serif',
+        } as React.CSSProperties
+      }
+      suppressHydrationWarning
+    >
       <body>
         <Header />
         <main>{children}</main>

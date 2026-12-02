@@ -5,6 +5,7 @@ import { HowItWorksSection } from "@/components/how-it-works-section"
 import { BenefitsSection } from "@/components/benefits-section"
 import { ReviewsSection } from "@/components/reviews-section"
 import { PricingSection } from "@/components/pricing-section"
+import { CertificateSection } from "@/components/certificate-section";
 import { MainOfferSection } from "@/components/main-offer-section"
 import { MobileAppSection } from "@/components/mobile-app-section"
 import { FAQSection } from "@/components/faq-section"
@@ -20,6 +21,7 @@ export default function HomePage() {
       <BenefitsSection />
       <ReviewsSection />
       <PricingSection />
+      <CertificateSection/>
       <MainOfferSection />
       <MobileAppSection />
       <FAQSection />
